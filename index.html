@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PU(TGI) — Academic Archive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader (Editorial Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen antialiased selection:bg-[#4A5D75] selection:text-white">
+
+  <!-- Main Responsive Container -->
+  <div class="w-full max-w-2xl mx-auto px-6 sm:px-10 py-8 sm:py-12 min-h-screen flex flex-col">
+
+    <!-- Top Utility Bar: Hidden Back Button on Home & Light/Dark Theme Toggle -->
+    <div class="flex items-center justify-between mb-6">
+      <a
+        id="top-back-btn"
+        href="index.html"
+        class="invisible inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors"
+        style="border-color: var(--rule); color: var(--muted); background: var(--surface);"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <span aria-hidden="true">←</span>
+        <span id="top-back-label">Back</span>
+      </a>
+
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle light or dark mode"
+        title="Switch visual theme"
+        class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border transition-colors"
+        style="border-color: var(--rule); color: var(--muted); background: var(--surface);"
+      >
+        <span id="theme-icon" aria-hidden="true">☾</span>
+        <span id="theme-label">Dark</span>
+      </button>
+    </div>
+
+    <!-- Centered, Underlined Header -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-block">
+        <h1
+          id="page-heading"
+          class="font-serif text-3xl sm:text-4xl font-medium tracking-tight pb-2.5 px-3 inline-block"
+          style="color: var(--ink); border-bottom: 1.5px solid var(--rule-strong);"
+        >
+          PU(TGI)
+        </h1>
+        <p id="page-subtitle" class="text-xs tracking-widest uppercase mt-3" style="color: var(--muted);">
+          Academic Archive · Select a Major
+        </p>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Bar -->
+    <nav
+      id="breadcrumb-bar"
+      aria-label="Breadcrumb"
+      class="mb-10 text-xs flex flex-wrap items-center gap-1.5 pb-3 border-b"
+      style="border-color: var(--rule); color: var(--muted);"
+    >
+      <span class="font-medium" style="color: var(--ink);">Home</span>
+    </nav>
+
+    <!-- Level 1: Majors -->
+    <main id="content-root" class="view-enter flex-1 flex flex-col">
+      <ul class="w-full max-w-md flex flex-col space-y-2">
+        <li>
+          <a href="civil/civil-index.html" class="nav-row w-full text-left flex items-center justify-between py-3.5 px-1">
+            <span class="flex flex-col pr-4">
+              <span class="nav-label font-serif text-xl sm:text-[22px]" style="color: var(--ink);">Civil</span>
+              <span class="text-xs mt-0.5" style="color: var(--muted);">Civil Engineering</span>
+            </span>
+            <span class="arrow-indicator text-lg shrink-0" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="ceit/ceit-index.html" class="nav-row w-full text-left flex items-center justify-between py-3.5 px-1">
+            <span class="flex flex-col pr-4">
+              <span class="nav-label font-serif text-xl sm:text-[22px]" style="color: var(--ink);">CEIT</span>
+              <span class="text-xs mt-0.5" style="color: var(--muted);">Computer Engineering &amp; Information Technology</span>
+            </span>
+            <span class="arrow-indicator text-lg shrink-0" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="ec/ec-index.html" class="nav-row w-full text-left flex items-center justify-between py-3.5 px-1">
+            <span class="flex flex-col pr-4">
+              <span class="nav-label font-serif text-xl sm:text-[22px]" style="color: var(--ink);">EC</span>
+              <span class="text-xs mt-0.5" style="color: var(--muted);">Electronic Engineering</span>
+            </span>
+            <span class="arrow-indicator text-lg shrink-0" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="ep/ep-index.html" class="nav-row w-full text-left flex items-center justify-between py-3.5 px-1">
+            <span class="flex flex-col pr-4">
+              <span class="nav-label font-serif text-xl sm:text-[22px]" style="color: var(--ink);">EP</span>
+              <span class="text-xs mt-0.5" style="color: var(--muted);">Electrical Power Engineering</span>
+            </span>
+            <span class="arrow-indicator text-lg shrink-0" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="me/me-index.html" class="nav-row w-full text-left flex items-center justify-between py-3.5 px-1">
+            <span class="flex flex-col pr-4">
+              <span class="nav-label font-serif text-xl sm:text-[22px]" style="color: var(--ink);">ME</span>
+              <span class="text-xs mt-0.5" style="color: var(--muted);">Mechanical Engineering</span>
+            </span>
+            <span class="arrow-indicator text-lg shrink-0" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="mn/mn-index.html" class="nav-row w-full text-left flex items-center justify-between py-3.5 px-1">
+            <span class="flex flex-col pr-4">
+              <span class="nav-label font-serif text-xl sm:text-[22px]" style="color: var(--ink);">MN</span>
+              <span class="text-xs mt-0.5" style="color: var(--muted);">Mining Engineering</span>
+            </span>
+            <span class="arrow-indicator text-lg shrink-0" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </main>
+
+  </div>
+
+  <script src="theme.js"></script>
+</body>
+</html>

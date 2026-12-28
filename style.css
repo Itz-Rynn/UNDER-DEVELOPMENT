@@ -1,0 +1,101 @@
+:root {
+  --bg-paper: #F8F6F1;
+  --bg-glow-1: rgba(74, 93, 117, 0.07);
+  --bg-glow-2: rgba(186, 168, 146, 0.09);
+  --surface: rgba(255, 255, 255, 0.72);
+  --ink: #1E1E24;
+  --muted: #6E6D68;
+  --rule: rgba(30, 30, 36, 0.14);
+  --rule-strong: rgba(30, 30, 36, 0.75);
+  --accent: #4A5D75;
+  --accent-soft: rgba(74, 93, 117, 0.10);
+  --shadow-card: 0 8px 30px -12px rgba(30, 30, 36, 0.07);
+}
+
+[data-theme="dark"] {
+  --bg-paper: #16171B;
+  --bg-glow-1: rgba(114, 142, 175, 0.10);
+  --bg-glow-2: rgba(158, 142, 122, 0.06);
+  --surface: rgba(29, 31, 37, 0.74);
+  --ink: #ECEAE4;
+  --muted: #98968F;
+  --rule: rgba(236, 234, 228, 0.13);
+  --rule-strong: rgba(236, 234, 228, 0.65);
+  --accent: #8AA4C2;
+  --accent-soft: rgba(138, 164, 194, 0.14);
+  --shadow-card: 0 10px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image:
+    radial-gradient(circle at 15% 10%, var(--bg-glow-1), transparent 45%),
+    radial-gradient(circle at 85% 85%, var(--bg-glow-2), transparent 50%);
+  background-attachment: fixed;
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
+}
+
+.view-enter {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nav-row {
+  border-bottom: 1px solid var(--rule);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.nav-row:hover,
+.nav-row:focus-visible {
+  border-bottom-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.nav-row .nav-label {
+  transition: color 0.2s ease;
+}
+
+.nav-row:hover .nav-label {
+  color: var(--accent);
+}
+
+.nav-row .arrow-indicator {
+  color: var(--muted);
+  opacity: 0.45;
+  transform: translateX(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+
+.nav-row:hover .arrow-indicator,
+.nav-row:focus-visible .arrow-indicator {
+  color: var(--accent);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
